@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Voting Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-box">
+    <h2>Class Representative Voting System</h2>
+
+    <label for="roll">Select Roll Number:</label>
+    <select id="roll">
+      <option value="">-- Select Roll Number --</option>
+    </select>
+
+    <label for="password">Enter Password:</label>
+    <input type="password" id="password" placeholder="Enter your password" />
+
+    <button onclick="login()">Login</button>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    // Dropdown populate (88 to 149)
+    const rollSelect = document.getElementById("roll");
+    for (let i = 88; i <= 149; i++) {
+      const option = document.createElement("option");
+      option.value = i;
+      option.textContent = "Roll No: " + i;
+      rollSelect.appendChild(option);
+    }
+
+    // Login function
+    function login() {
+      const roll = document.getElementById("roll").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      const msg = document.getElementById("msg");
+
+      if (!roll || !pass) {
+        msg.textContent = "⚠️ Please enter both Roll Number and Password.";
+        msg.style.color = "red";
+        return;
+      }
+
+      if (pass === "B123456") {
+        localStorage.setItem("currentRoll", roll);
+        window.location.href = "vote.html";
+      } else {
+        msg.textContent = "❌ Invalid password!";
+        msg.style.color = "red";
+      }
+    }
+  </script>
+</body>
+</html>

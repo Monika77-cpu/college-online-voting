@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vote for Class Representative</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="vote-box">
+    <h2>Vote for Your Class Representative</h2>
+
+    <div class="candidates">
+      <button onclick="vote('Neha Tarange')">Neha Tarange</button>
+      <button onclick="vote('Ankita Parekar')">Ankita Parekar</button>
+      <button onclick="vote('Monika Bhong')">Monika Bhong</button>
+    </div>
+
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    const roll = localStorage.getItem("currentRoll");
+    if (!roll) window.location.href = "index.html";
+
+    function vote(candidate) {
+      if (localStorage.getItem(roll + "_vote")) {
+        document.getElementById("msg").textContent = "You have already voted!";
+        return;
+      }
+      localStorage.setItem(roll + "_vote", candidate);
+      document.getElementById("msg").textContent = `Thank you! Your vote for ${candidate} has been recorded.`;
+      setTimeout(() => window.location.href = "result.html", 2000);
+    }
+  </script>
+</body>
+</html>
